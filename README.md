@@ -217,7 +217,6 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **A. Rule NAT dan counter di Gendou**
 ![iptables NAT Gendou](assets/misi_soal4_iptables_gendou.png)
-<!-- TODO: ambil ulang setelah ping internet agar counter pkts & bytes pada MASQUERADE > 0 (saat ini masih 0) -->
 
 **B. Armisael ping 8.8.8.8 dan deb.debian.org**
 ![Ping Armisael](assets/misi_soal4_ping_armisael.png)
@@ -391,12 +390,21 @@ Setelah `break_routing.sh` dijalankan di Shigeru, pemeriksaan lewat `cat /proc/s
 Perbaikan ditulis pada script terpisah [`scripts/shigeru_soal9_fix.sh`](scripts/shigeru_soal9_fix.sh) (tidak mengubah `scripts/shigeru.sh` karena bersifat mengganti/memulihkan konfigurasi). Keempat kerusakan dibersihkan sekaligus, lalu Shigeru diuji kembali dengan ping dari `Lilith` ke `Armisael` (`192.220.4.83`).
 
 ### Bukti
-**A. Diagnosa kerusakan di Shigeru (sebelum perbaikan)**
+**A. Diagnosa kerusakan di Shigeru dan gejala Lilith gagal ping Armisael**
+
+*Diagnosa di Shigeru (`ip_forward`, `ip route`, `ip rule`, `table 100`):*
 ![Diagnosa Shigeru](assets/misi_soal9_diagnosa_shigeru.png)
 
+*Gejala di Lilith (ping ke Armisael gagal 100% loss):*
+![Lilith gagal ping Armisael](assets/misi_soal9_lilith_gagal.png)
+
 **B. Hasil perbaikan di Shigeru dan ping Lilith ke Armisael kembali berhasil**
-![Perbaikan dan ping Lilith ke Armisael](assets/misi_soal9_fix_dan_ping.png)
-<!-- TODO: screenshot hasil shigeru_soal9_fix.sh di Shigeru dan ping -c 3 192.220.4.83 dari Lilith -->
+
+*Perbaikan di Shigeru (`soal_9.sh`):*
+![Perbaikan Shigeru](assets/misi_soal9_fix_shigeru.png)
+
+*Verifikasi di Lilith (ping ke Armisael kembali berhasil):*
+![Ping Lilith ke Armisael berhasil](assets/misi_soal9_fix_ping.png)
 
 ---
 
@@ -430,13 +438,30 @@ Perbaikan dipisah menjadi dua script (tidak mengubah `misato.sh` dan `gendou.sh`
 - [`scripts/gendou_soal10_fix.sh`](scripts/gendou_soal10_fix.sh): menghapus rule `RETURN` untuk `192.220.4.64/29` di Gendou dan memastikan rule `MASQUERADE` tetap aktif.
 
 ### Bukti
-**A. Diagnosa tabel NAT di Misato dan Gendou (serta gejala di Unit-01 dan Spy)**
-![Diagnosa NAT Misato dan Gendou](assets/misi_soal10_diagnosa.png)
-<!-- TODO: screenshot iptables -t nat -S di Misato & Gendou, ping gagal Unit-01 -> 8.8.8.8, ping sukses Unit-01 -> Lilith & Spy -> 8.8.8.8 -->
+**A. Diagnosa tabel NAT di Gendou dan Misato serta gejala di Unit-01 dan Spy**
+
+*Tabel NAT Gendou (rule `RETURN` di atas `MASQUERADE`):*
+![Diagnosa NAT Gendou](assets/misi_soal10_diagnosa_gendou.png)
+
+*Tabel NAT Misato (rule `SNAT --to-source 172.31.99.1`):*
+![Diagnosa NAT Misato](assets/misi_soal10_diagnosa_misato.png)
+
+*Gejala di Unit-01 (ping `8.8.8.8` gagal, ping Lilith `192.220.4.74` tetap normal):*
+![Diagnosa Unit-01](assets/misi_soal10_diagnosa_unit01.png)
+
+*Gejala di Spy (Switch-Intel tetap bisa ping `8.8.8.8`):*
+![Diagnosa Spy](assets/misi_soal10_diagnosa_spy.png)
 
 **B. Hasil perbaikan dan Unit-01 kembali bisa ping `8.8.8.8`**
+
+*Perbaikan di Gendou (`soal_10.sh`):*
+![Perbaikan Gendou](assets/misi_soal10_fix_gendou.png)
+
+*Perbaikan di Misato (`soal_10.sh`):*
+![Perbaikan Misato](assets/misi_soal10_fix_misato.png)
+
+*Verifikasi di Unit-01 (kembali bisa ping `8.8.8.8`):*
 ![Perbaikan NAT dan ping Unit-01](assets/misi_soal10_fix_unit01.png)
-<!-- TODO: screenshot misato_soal10_fix.sh, gendou_soal10_fix.sh, dan ping -c 3 8.8.8.8 dari Unit-01 -->
 
 ---
 
@@ -462,11 +487,21 @@ Perbaikan dipisah menjadi dua script (tidak mengubah `misato.sh` dan `gendou.sh`
 ### Bukti
 **A. Rule `iptables -S INPUT` di Magi-Casper dan ping keluar Casper ke Balthasar & Lilith (berhasil)**
 ![Firewall dan ping keluar Casper](assets/misi_soal11_casper.png)
-<!-- TODO: screenshot iptables -S INPUT + ping ke 192.220.4.59 & 192.220.4.74 di Magi-Casper -->
+<!-- TODO: ambil ulang iptables -S INPUT di Magi-Casper agar terlihat rule DROP icmp echo-request (pada gambar saat ini rule DROP belum terlihat di iptables -S INPUT) -->
 
 **B. Ping ke Casper dari Balthasar (`192.220.4.59`) dan Lilith (`192.220.4.74`) gagal, sementara TCP 5000 tetap hidup**
-![Ping gagal dari Balthasar dan Lilith](assets/misi_soal11_ping_gagal.png)
-<!-- TODO: screenshot ping gagal ke 192.220.4.58 dari Magi-Balthasar dan Lilith (+ tes nc TCP 5000) -->
+
+*Ping dari Lilith ke Casper gagal:*
+![Ping gagal dari Lilith](assets/misi_soal11_ping_lilith_gagal.png)
+
+*Ping dari Magi-Balthasar ke Casper gagal:*
+![Ping gagal dari Balthasar](assets/misi_soal11_ping_balthasar_gagal.png)
+<!-- TODO: screenshot ping -c 3 192.220.4.58 gagal (100% loss) dari Magi-Balthasar -->
+
+*Layanan TCP 5000 Casper tetap menerima koneksi dari Lilith:*
+![Kirim TCP 5000 dari Lilith](assets/misi_soal11_tcp5000_lilith.png)
+
+![Log TCP 5000 Casper](assets/misi_soal11_tcp5000_log.png)
 
 ---
 
@@ -511,12 +546,23 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 
 ### Bukti
 **A. Diagnosa `iptables -S` dan gejala gagal sebelum perbaikan**
-![Diagnosa firewall Casper](assets/misi_soal12_diagnosa.png)
-<!-- TODO: screenshot iptables -S, ping 8.8.8.8 gagal, apt-get update gagal di Casper, dan nc gagal dari Unit-00 -->
+
+*Diagnosa di Magi-Casper (`break_fw.sh`, `iptables -S`, ping `8.8.8.8` gagal, `apt-get update` gagal resolve DNS):*
+![Diagnosa firewall Casper](assets/misi_soal12_diagnosa_casper.png)
+
+*Gejala di Unit-00 (`nc` ke port `5000` Casper gagal):*
+![Diagnosa Unit-00 gagal nc](assets/misi_soal12_diagnosa_unit00.png)
 
 **B. Hasil perbaikan (`iptables -S` dengan `-P INPUT DROP`), `apt-get update` + `ping 8.8.8.8` berhasil di Casper, dan `nc` port 5000 dari Unit-00 berhasil**
-![Perbaikan Casper dan uji Unit-00](assets/misi_soal12_fix.png)
-<!-- TODO: screenshot magi-casper_soal12_fix.sh, apt-get update & ping 8.8.8.8 di Casper, serta nc port 5000 dari Unit-00 + log Casper -->
+
+*Perbaikan di Magi-Casper (`soal_12.sh` & `ping 8.8.8.8` berhasil):*
+![Perbaikan Casper](assets/misi_soal12_fix_casper.png)
+<!-- TODO: tambahkan bukti apt-get update berhasil di Magi-Casper setelah perbaikan -->
+
+*Uji `nc` ke port `5000` Casper dari Unit-00 dan log penerima di Magi-Casper:*
+![Kirim nc Unit-00 ke Casper](assets/misi_soal12_fix_unit00.png)
+
+![Log penerima nc_5000.log Casper](assets/misi_soal12_fix_log.png)
 
 ---
 
