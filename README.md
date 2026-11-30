@@ -10,7 +10,6 @@
 Topologi terdiri dari 17 router, 17 switch, 25 container (`debinet`), dan 1 NAT. Gendou adalah satu-satunya router yang terhubung ke NAT1.
 
 ![Topologi GNS3](assets/topologi.png)
-<!-- TODO: tambahkan screenshot topologi GNS3 ke assets/topologi.png -->
 
 ---
 
@@ -92,7 +91,6 @@ Jalur: Dummy-Plug, Switch-Lab, Ritsuko, Asuka, Gendou, Shigeru, Switch-Monolith,
 | Switch-Monolith | `192.220.4.80/29` |
 
 ![Subnet jalur dilingkari](assets/topologi_lingkaran.png)
-<!-- TODO: topologi dengan lingkaran subnet jalur Dummy-Plug ke Armisael -->
 
 ---
 
@@ -131,13 +129,9 @@ Router lainnya mengikuti pola yang sama dan tertulis di `routings/<router>.conf`
 **A. Gendou mendapat IP dari NAT1 (DHCP)**
 ![ip -br Gendou](assets/misi_soal2_gendou_ip_br.png)
 
-**B. `ip -br` di tiap router**
-![ip -br semua router](assets/misi_soal2_ip_br.png)
-<!-- TODO: screenshot ip -br tiap router (17 router) -->
-
-**C. Ping dua ujung tiap link router ke router**
-![ping link](assets/misi_soal2_ping_link.png)
-<!-- TODO: screenshot ping dua ujung tiap link (16 link) -->
+**B. `ip -br` dan ping dua ujung link di router (sampel Asuka)**
+![ip -br dan ping link Asuka](assets/misi_soal2_asuka_ip_br_ping.png)
+<!-- TODO: tambahkan screenshot ip -br dan ping dua ujung link untuk router lainnya (15 router & 15 link lain) jika diperlukan -->
 
 ---
 
@@ -187,12 +181,18 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 
 ### Bukti
 **A. Tabel routing (`ip route`) router**
-![ip route](assets/misi_soal3_ip_route.png)
-<!-- TODO: screenshot ip route Gendou dan router lain -->
+
+*Gendou:*
+![ip route Gendou](assets/misi_soal3_route_gendou.png)
+
+*Asuka:*
+![ip route Asuka](assets/misi_soal3_route_asuka.png)
+
+*Yui:*
+![ip route Yui](assets/misi_soal3_route_yui.png)
 
 **B. Armisael ping ke Lilith, Sachiel, dan Comm-Net**
 ![Ping Armisael](assets/misi_soal3_ping_armisael.png)
-<!-- TODO: screenshot ping Armisael ke 192.220.4.74, 192.220.3.130, 192.220.2.2 -->
 
 ---
 
@@ -217,7 +217,7 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **A. Rule NAT dan counter di Gendou**
 ![iptables NAT Gendou](assets/misi_soal4_iptables_gendou.png)
-<!-- TODO: screenshot iptables -t nat -L POSTROUTING -n -v setelah ping -->
+<!-- TODO: ambil ulang setelah ping internet agar counter pkts & bytes pada MASQUERADE > 0 (saat ini masih 0) -->
 
 **B. Armisael ping 8.8.8.8 dan deb.debian.org**
 ![Ping Armisael](assets/misi_soal4_ping_armisael.png)
@@ -254,11 +254,9 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **A. Daftar rule firewall (`iptables -S`) di Gendou**
 ![iptables -S Gendou](assets/misi_soal5_iptables_gendou.png)
-<!-- TODO: screenshot iptables -S di Gendou -->
 
 **B. Armisael masih bisa ping `8.8.8.8`**
 ![Ping 8.8.8.8 Armisael](assets/misi_soal5_ping_armisael.png)
-<!-- TODO: screenshot ping -c 3 8.8.8.8 dari Armisael setelah firewall aktif -->
 
 ---
 
@@ -304,7 +302,6 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **`ip -br` dan ping ke gateway (`192.220.4.65`) di `Unit-01` setelah restart**
 ![ip -br dan ping gateway Unit-01](assets/misi_soal6_unit01.png)
-<!-- TODO: screenshot ip -br a dan ping -c 3 192.220.4.65 di Unit-01 setelah restart -->
 
 ---
 
@@ -330,7 +327,6 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **A. Pengiriman pesan dari Lilith**
 ![Kirim pesan Lilith ke MAGI](assets/misi_soal7_lilith_send.png)
-<!-- TODO: screenshot pengiriman nc dari Lilith ke Casper, Balthasar (5000 & 5001), dan Melchior -->
 
 **B. Pesan diterima di Magi-Casper (port 5000)**
 ![Log Magi-Casper](assets/misi_soal7_casper.png)
@@ -362,7 +358,6 @@ Script routing ada di bagian `# Soal 3` tiap `scripts/<router>.sh`, dan baris `u
 ### Bukti
 **A. Uji `nc` dari Lilith ke Pen-Pen:80, Tokyo3-Core:80, Tokyo3-Core:8080, dan port 22 (langsung gagal)**
 ![Uji nc Lilith kondisi normal](assets/misi_soal8_lilith_nc.png)
-<!-- TODO: screenshot nc dari Lilith ke 192.220.3.194:80, 192.220.4.106:80, 192.220.4.106:8080, serta time nc port 22 -->
 
 ---
 
@@ -398,7 +393,6 @@ Perbaikan ditulis pada script terpisah [`scripts/shigeru_soal9_fix.sh`](scripts/
 ### Bukti
 **A. Diagnosa kerusakan di Shigeru (sebelum perbaikan)**
 ![Diagnosa Shigeru](assets/misi_soal9_diagnosa_shigeru.png)
-<!-- TODO: screenshot hasil ip_forward, ip route, ip rule, ip route show table 100 di Shigeru + ping gagal dari Lilith & ping gateway berhasil dari Armisael -->
 
 **B. Hasil perbaikan di Shigeru dan ping Lilith ke Armisael kembali berhasil**
 ![Perbaikan dan ping Lilith ke Armisael](assets/misi_soal9_fix_dan_ping.png)
@@ -570,6 +564,7 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 
 **C. Uji `nc` port 5000 & 5001 dari Lilith dan Magi-Melchior (langsung ditolak / Connection refused)**
 ![Uji Lilith & Melchior ditolak](assets/misi_soal13_rejected.png)
+<!-- TODO: saat ini baru Lilith port 5001; tambahkan Lilith port 5000 serta Magi-Melchior port 5000 & 5001 -->
 
 **D. Balthasar ping 8.8.8.8 berhasil**
 ![Ping 8.8.8.8 Balthasar](assets/misi_soal13_ping_balthasar.png)
@@ -621,7 +616,7 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 
 **B. Pengujian kondisi jadwal COCOK (Unit-01 & Lilith berhasil, Spy gagal)**
 ![Uji Cocok Pen-Pen](assets/misi_soal14_uji_cocok.png)
-<!-- TODO: screenshot ping dari Unit-01, Lilith, dan Spy saat jadwal cocok -->
+<!-- TODO: saat ini baru Unit-01 berhasil; tambahkan hasil ping Lilith (berhasil) dan Spy (gagal) pada kondisi cocok -->
 
 **C. Pengujian kondisi jadwal TIDAK COCOK (Unit-01, Lilith, dan Spy gagal)**
 ![Uji Tidak Cocok Pen-Pen](assets/misi_soal14_uji_tidak_cocok.png)
@@ -658,7 +653,6 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 
 **C. Hasil ping normal dari Lilith dengan jeda 3 detik berhasil 100%**
 ![Ping Normal Lilith](assets/misi_soal15_ping_normal.png)
-<!-- TODO: screenshot ping -c 5 -i 3 dari Lilith sukses 0% loss -->
 
 ---
 
@@ -689,7 +683,6 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 
 **B. Counter rule `LOG` berprefix `SCAN-NERV:` bertambah di Tokyo3-Core**
 ![Counter rule SCAN-NERV](assets/misi_soal16_counter_log.png)
-<!-- TODO: screenshot iptables -L INPUT -v -n menunjukkan counter paket pada rule LOG prefix SCAN-NERV -->
 
 ---
 
@@ -728,11 +721,10 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 ### Bukti
 **A. Pesan dari Casper muncul di listener Pen-Pen (bukan di Zeruel)**
 ![Pesan tiba di Pen-Pen](assets/misi_soal17_penpen_received.png)
-<!-- TODO: screenshot log Pen-Pen menerima pesan dan Zeruel tetap kosong -->
 
 **B. Tabel conntrack di Fuyutsuki membuktikan pemetaan DNAT Casper ↔ Zeruel/Pen-Pen**
 ![Tabel conntrack Fuyutsuki](assets/misi_soal17_conntrack.png)
-<!-- TODO: screenshot conntrack -L -p tcp di Fuyutsuki -->
+<!-- TODO: saat ini menampilkan iptables -t nat -L PREROUTING; ambil conntrack -L -p tcp di Fuyutsuki agar tabel conntrack tampil -->
 
 ---
 
@@ -807,11 +799,10 @@ Perbaikan ditulis di script terpisah [`scripts/magi-casper_soal12_fix.sh`](scrip
 ### Bukti
 **A. Uji isolasi dari Armisael (seluruh ping dan nc ke Seele, Zeruel, dan Lilith gagal)**
 ![Uji Armisael Gagal](assets/misi_soal19_armisael_isolated.png)
-<!-- TODO: screenshot ping & nc gagal dari Armisael ke Seele (8.8.8.8:53), Zeruel, dan Lilith -->
 
 **B. Uji kesetiaan Zeruel (ping dan nc dari Zeruel ke Seele dan Lilith berhasil)**
 ![Uji Zeruel Berhasil](assets/misi_soal19_zeruel_success.png)
-<!-- TODO: screenshot ping & nc berhasil dari Zeruel ke Seele dan Lilith -->
+<!-- TODO: ambil ulang setelah listener port 9000 di Lilith dinyalakan — saat ini nc Zeruel ke Lilith:9000 masih Connection refused -->
 
 ---
 
@@ -937,7 +928,6 @@ Tiga node yang dipilih mewakili peran router cabang dan host layanan:
 
 **B. Jumlah baris identik setelah pemulihan 1 dan 2 di Tokyo3-Core**
 ![Pemulihan Tokyo3-Core](assets/misi_final_tokyo3_core.png)
-<!-- TODO: screenshot wc -l pada restore 1 dan 2 di Tokyo3-Core -->
 
 **C. Jumlah baris identik setelah pemulihan 1 dan 2 di Pen-Pen**
 ![Pemulihan Pen-Pen](assets/misi_final_penpen.png)
