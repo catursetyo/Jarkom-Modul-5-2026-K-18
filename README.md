@@ -77,7 +77,6 @@ Spreadsheet lengkap: [`Subnetting_VLSM_K-18_Modul5.xlsx`](Subnetting_VLSM_K-18_M
 
 ### Pohon IP
 ![Pohon IP](assets/pohon_ip.png)
-<!-- TODO: gambar pohon IP dan lingkaran jalur Dummy-Plug ke Armisael -->
 
 ### Subnet jalur Dummy-Plug ke Armisael
 Jalur: Dummy-Plug, Switch-Lab, Ritsuko, Asuka, Gendou, Shigeru, Switch-Monolith, Armisael.
